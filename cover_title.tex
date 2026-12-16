@@ -1,7 +1,3 @@
-\includepdf{cover_page.pdf} % remove addtocounter line if this is removed
-
-\ifthenelse{\boolean{printer-friendly}}{\newpage\mbox{}\newpage}{} % blank page only in printer-friendly
-
 \begin{titlingpage}
 \vspace*{\fill} % has to be different cause it's not in the middle of the page
 
@@ -10,7 +6,8 @@
 {
 \Large \bfseries
 Tools and methods for interactive visualization \\
-and analysis of superstructural biological assemblies \\
+and analysis of superstructural \\
+biological assemblies \\
 by cryo-ET \\
 }
 
@@ -24,14 +21,10 @@ by cryo-ET \\
 
 \vfill
 
-{\Large Lorenzo Gaifas \\ \small directed by Irina Gutsche and Joanna Timmins}
+{\small doctoral thesis by \\ \Large \textbf{Lorenzo Gaifas} \\ \small directed by Irina Gutsche and Joanna Timmins}
 
 \vskip4ex
 
 {\Large \today \\ \small Université de Grenoble Alpes --- Institute de Biologie Structurale}
 
 \end{titlingpage}
-
-% for some reason numbering is messed up by inserting a pdf cover page
-% this line fixes it starting from after the title page
-\addtocounter{page}{2}

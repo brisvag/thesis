@@ -1,13 +1,12 @@
-% different stuff if printer-friendly or not
-\RequirePackage{xifthen} \newboolean{printer-friendly} \setboolean{printer-friendly}{false}
+\documentclass[9pt,a5paper,twoside]{memoir}
 
-\ifthenelse{\boolean{printer-friendly}}{
-    \documentclass[12pt,a4paper,twoside]{memoir} % extbook to allow smaller font
-}{
-    \documentclass[12pt,a4paper,oneside]{memoir}
-}
+\newlength{\marginwidth}
+\setlength{\marginwidth}{1in}
+\setlrmarginsandblock{\marginwidth}{\marginwidth}{*} % Specify both margins
+\checkandfixthelayout
 
 % general must-have or good-to-have stuff
+\usepackage{xifthen}
 \usepackage[main=english,french]{babel}
 \usepackage{microtype} % fixes some over/under-full box warnings
 \usepackage[T1]{fontenc} % better behaviour for fonts (copy-pasting, etc)
@@ -21,18 +20,12 @@
 \def\bibfont{\footnotesize}
 
 % hyperrefs and friends
-\usepackage[pagebackref,breaklinks,colorlinks,linktoc=all,allcolors=FireBrick]{hyperref}
+\usepackage[pagebackref,breaklinks,colorlinks,linktoc=all,allcolors=black]{hyperref}
 \urlstyle{same} % don't use monospace font for urls
 \renewcommand*\backref[1]{\ifx#1\relax \else (pg. #1) \fi} % backref to citation location formatted as: (pg. N)
 \usepackage{hypernat} % fixes backref of ranges. must be after natbib and hyperref
 % when in printer-friendly convert href (which normally hides url with text) to a footnote so you can see it
-\ifthenelse{\boolean{printer-friendly}}{
-    \let\oldhref\href \renewcommand\href[2]{\oldhref{#1}{#2}\footnote{\url{#1}}}
-}{}
-% hyperlink DOIs (only non-print or it will become a useless footnote)
-\ifthenelse{\boolean{printer-friendly}}{}{
-    \newcommand*{\doi}[1]{\href{https://doi.org/\detokenize{#1}}{DOI:~\detokenize{#1}}}
-}
+\let\oldhref\href \renewcommand\href[2]{\oldhref{#1}{#2}\footnote{\url{#1}}}
 % better autoref names for chapters and sections
 \addto\extrasenglish{
     \def\partautorefname{Part}

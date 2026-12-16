@@ -236,7 +236,7 @@ With blik, we add to the cryo-ET software ecosystem an integratable and interact
 
 \vspace{\baselineskip}
 
-blik was tested primarily to work within the Relion\&Warp pipeline~\cite{scheresRELIONImplementationBayesian2012,tegunovMultiparticleCryoEMRefinement2021,burtFlexibleFrameworkMultiparticle2021}, but was designed to be workflow-independent and thanks to cryohub easily extensible with new data formats. Following this workflow, other than the ubiquitous \texttt{.mrc} image format and Relion's \texttt{.star} particle format, one of the first compatibilities to be developed was with image and particle data from the MATLAB software suite Dynamo~\cite{castano-diezDynamoFlexibleUserfriendly2012} and its processing pipeline. Dynamo provides its own visualisation and picking tools, which were also the main inspiration for the geometry-based filament and surface particle generation in blik. While particle picking in blik has currently a smaller scope compared to Dynamo, its implementation in Python is intended to be more easily maintained and extended in the future by users, while leveraging the full-featured napari visualisation.
+blik was tested primarily to work within the Relion\&Warp processing pipeline~\cite{scheresRELIONImplementationBayesian2012,tegunovMultiparticleCryoEMRefinement2021,burtFlexibleFrameworkMultiparticle2021}, but was designed to be workflow-independent and thanks to cryohub easily extensible with new data formats. Following this workflow, other than the ubiquitous \texttt{.mrc} image format and Relion's \texttt{.star} particle format, one of the first compatibilities to be developed was with image and particle data from the MATLAB software suite Dynamo~\cite{castano-diezDynamoFlexibleUserfriendly2012} and its processing pipeline. Dynamo provides its own visualisation and picking tools, which were also the main inspiration for the geometry-based filament and surface particle generation in blik. While particle picking in blik has currently a smaller scope compared to Dynamo, its implementation in Python is intended to be more easily maintained and extended in the future by users, while leveraging the full-featured napari visualisation.
 
 IMOD~\cite{kremerComputerVisualizationThreeDimensional1996} is arguably the giant in the field, with a long history of development and a wealth of features for image processing and annotation. Given its extensive capabilities and the constant development, it is usually the first choice when it comes to cryo-EM/ET processing, visualisation, and annotation. Many of these features are very useful, and we plan to add support for them in blik or napari in the future. Integration between blik and IMOD is seamless for most common operations, such as working with data processed through IMOD's tomography pipeline etomo. IMOD's 3d viewer 3dmod is full-featured and fast, and has several modes for 2D projection and slicing. It has however a more limited 3D renderer compared to napari (no volumetric projections, slicing planes in 3D view, or native particle pick viewer), which limits its applicability for the inherently 3D work of tomography. Being written in C, it is also non-trivial to extend for users with limited programming knowledge.
 
@@ -314,7 +314,7 @@ data = read(
 
 See the help for each function for more info.
 
-Similarly to the \texttt{read\_*} functions, cryohub provides a series of \texttt{write\_*} functions, and a magic higher-level \texttt{write} function.
+Similarly to the \texttt{read\_*} functions, cryohub provides a series of mirroring \texttt{write\_*} functions, and a magic higher-level \texttt{write} function.
 
 \begin{minted}{python}
 from cryohub import write
@@ -332,7 +332,7 @@ Some of the napari-specific functionalities developed for blik were also not cry
 
 \begin{itemize}[noitemsep] 
     \item \href{https://github.com/brisvag/napari-label-interpolator/}{\texttt{napari-label-interpolator}}: a simple utility to interpolate n-dimensional labels along a specified dimension. Its main use in the context of cryo-ET is to reduce the manual annotation necessary to fully segment a volume. However, such functionality can also be used for example to track objects such as cells over a 2D (or 3D) time series. 
-    \item \href{https://github.com/brisvag/napari-properties-plotter/}{\texttt{napari-properties-plotter}}: several napari layers such as \texttt{Points} and \texttt{Labels} can hold features data for each of their items. This plugin allows to display any of such feature combinations in an interactive plot widget; users can then select a subset of the data items based on a selected section of the plot.
+    \item \href{https://github.com/brisvag/napari-properties-plotter/}{\texttt{napari-properties-plotter}}: several napari layers (such as the \texttt{Points} and \texttt{Labels} layers) can hold features data for each of their items. This plugin allows to display any of such feature combinations in an interactive plot widget; users can then select a subset of the data items based on a selected section of the plot.
 \end{itemize}
 
 \subsection{napari and vispy}\label{napari-and-vispy}
